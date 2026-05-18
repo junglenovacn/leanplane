@@ -25,3 +25,7 @@ dist-ssr
 *.sln
 *.sw?
 .vite
+
+# SSH keys
+id_ed25519
+id_ed25519.pub
