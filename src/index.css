@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #1E3A5F;
+  --color-accent: #FF6B35;
+  --color-bg: #F5F5F0;
+  --color-text: #2D2D2D;
+  --color-warning: #E53E3E;
+  --color-card: #FFFFFF;
+  --color-border: #D1D5DB;
+  --color-muted: #6B7280;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+  }
+}
+
+@layer components {
+  .card-industrial {
+    @apply bg-white border border-industrial-border rounded-lg shadow-sm;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-2.5 rounded-lg font-medium
+           hover:bg-primary-600 active:bg-primary-700
+           transition-colors duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white px-6 py-2.5 rounded-lg font-medium
+           hover:bg-accent-500 active:bg-accent-600
+           transition-colors duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-6 py-2.5 rounded-lg font-medium
+           hover:bg-primary hover:text-white
+           transition-colors duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-industrial {
+    @apply w-full px-4 py-2.5 border border-industrial-border rounded-lg
+           bg-white text-industrial-text
+           focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary
+           placeholder:text-industrial-muted
+           transition-all duration-150;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-50 text-primary;
+  }
+
+  .badge-accent {
+    @apply badge bg-accent-50 text-accent;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning-50 text-warning;
+  }
+
+  .badge-success {
+    @apply badge bg-green-50 text-green-700;
+  }
+
+  .station-card {
+    @apply card-industrial p-4 flex flex-col items-center gap-2
+           hover:shadow-md transition-shadow duration-200 cursor-pointer;
+  }
+
+  .station-card-selected {
+    @apply station-card ring-2 ring-accent border-accent;
+  }
+
+  .station-card-disabled {
+    @apply station-card opacity-50 cursor-not-allowed;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-primary flex items-center gap-2;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-pulse-red {
+    animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+
+  .animate-count-up {
+    animation: count-up 0.6s ease-out;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-fly-in {
+    animation: fly-in 0.5s ease-out;
+  }
+}
